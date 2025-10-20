@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>   
+    <title>Popup Simulation Lab</title>
+    <style>
+        body {  
+            font-family: Arial, sans-serif;
+            padding: 20px;
+         }   
+        #StartBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+        
+        }
+    </style>
+    <script>
+        let popupCount = 0;
+        let maxPopups = 10;
+        let popupInterval; 
+
+        function startPopups() {
+            popupCount = 0;
+            popupInterval = setInterval(() => {
+                if (popupCount < maxPopups) {
+                    alert("Annoying popup #" + (popupCount + 1));
+                    popupCount++;
+                } else {
+                    clearInterval(popupInterval);
+                    alert("Popup sequence ended");
+                }
+            }, 1500); //every 1.5 seconds
+        }
+
+        function stopPopups() {
+            clearInterval(popupInterval);
+            alert("Popups manually stopped");
+        }
+
+   </script>
+</head>
+<body>
+    <h1>Popup Simulation Lab</h1>
+    <p>This lab simulates repetitive popups to explore UI abuse and malware-like behavior</p>
+    <button id="StartBtn" onclick="startPopups()">Start Popups</button>
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
